@@ -52,7 +52,7 @@ class ResultSpec extends ObjectBehavior
         $this->beConstructedWith(new Score(1), true, true, 'test', 'PT2H');
 
         $extensions = new \SplObjectStorage();
-        $extensions->attach(IRI::fromString('http://id.tincanapi.com/extension/topic'), 'Conformance Testing');
+        $extensions->offsetSet(IRI::fromString('http://id.tincanapi.com/extension/topic'), 'Conformance Testing');
         $this
             ->equals(new Result(new Score(1), true, true, 'test', 'PT2H', new Extensions($extensions)))
             ->shouldReturn(false);
@@ -61,11 +61,11 @@ class ResultSpec extends ObjectBehavior
     function it_is_not_equal_to_other_result_if_extensions_are_not_equal()
     {
         $extensions = new \SplObjectStorage();
-        $extensions->attach(IRI::fromString('http://id.tincanapi.com/extension/topic'), 'Conformance Testing');
+        $extensions->offsetSet(IRI::fromString('http://id.tincanapi.com/extension/topic'), 'Conformance Testing');
         $this->beConstructedWith(new Score(1), true, true, 'test', 'PT2H', new Extensions($extensions));
 
         $extensions = new \SplObjectStorage();
-        $extensions->attach(IRI::fromString('http://id.tincanapi.com/extension/subject'), 'Conformance Testing');
+        $extensions->offsetSet(IRI::fromString('http://id.tincanapi.com/extension/subject'), 'Conformance Testing');
         $this
             ->equals(new Result(new Score(1), true, true, 'test', 'PT2H', new Extensions($extensions)))
             ->shouldReturn(false);

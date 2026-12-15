@@ -50,27 +50,27 @@ final class StatementFactory
         $this->object = $object;
     }
 
-    public function withResult(Result $result = null): void
+    public function withResult(?Result $result = null): void
     {
         $this->result = $result;
     }
 
-    public function withContext(Context $context = null): void
+    public function withContext(?Context $context = null): void
     {
         $this->context = $context;
     }
 
-    public function withCreated(\DateTime $created = null): void
+    public function withCreated(?\DateTime $created = null): void
     {
         $this->created = $created;
     }
 
-    public function withStored(\DateTime $stored = null): void
+    public function withStored(?\DateTime $stored = null): void
     {
         $this->stored = $stored;
     }
 
-    public function withAuthority(Actor $authority = null): void
+    public function withAuthority(?Actor $authority = null): void
     {
         $this->authority = $authority;
     }

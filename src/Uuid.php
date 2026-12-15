@@ -47,7 +47,7 @@ final class Uuid
      *                             could arise when the clock is set backwards in time or if the node ID
      *                             changes
      */
-    public static function uuid1($node = null, int $clockSeq = null): self
+    public static function uuid1($node = null, ?int $clockSeq = null): self
     {
         if (class_exists(RhumsaaUuid::class)) {
             return new self(RhumsaaUuid::uuid1($node, $clockSeq));

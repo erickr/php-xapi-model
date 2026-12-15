@@ -23,7 +23,7 @@ final class Group extends Actor
     /**
      * @param Agent[] $members
      */
-    public function __construct(InverseFunctionalIdentifier $iri = null, string $name = null, array $members = array())
+    public function __construct(?InverseFunctionalIdentifier $iri = null, ?string $name = null, array $members = array())
     {
         parent::__construct($iri, $name);
 

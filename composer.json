@@ -12,12 +12,12 @@
         }
     ],
     "require": {
-        "php": "^7.4 || ^8.0",
+        "php": "^8.0",
         "php-xapi/exception": "^v1.0",
-        "ramsey/uuid": "^3.0 || ^4.0"
+        "ramsey/uuid": "^3.9.7 || ^4.2.2"
     },
     "require-dev": {
-        "phpspec/phpspec": "^6.0 || ^7.0"
+        "phpspec/phpspec": "^7.0 || ^8.0"
     },
     "conflict": {
         "xabbuh/xapi-model": "*"

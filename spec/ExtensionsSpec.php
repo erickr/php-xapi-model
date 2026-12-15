@@ -12,32 +12,32 @@ class ExtensionsSpec extends ObjectBehavior
     function let()
     {
         $extensions = new \SplObjectStorage();
-        $extensions->attach(IRI::fromString('http://id.tincanapi.com/extension/topic'), 'Conformance Testing');
+        $extensions->offsetSet(IRI::fromString('http://id.tincanapi.com/extension/topic'), 'Conformance Testing');
         $this->beConstructedWith($extensions);
     }
 
     function its_extensions_can_be_read()
     {
         $extensions = new \SplObjectStorage();
-        $extensions->attach(IRI::fromString('http://id.tincanapi.com/extension/topic'), 'Conformance Testing');
-        $extensions->attach(IRI::fromString('http://id.tincanapi.com/extension/color'), array(
+        $extensions->offsetSet(IRI::fromString('http://id.tincanapi.com/extension/topic'), 'Conformance Testing');
+        $extensions->offsetSet(IRI::fromString('http://id.tincanapi.com/extension/color'), array(
             'model' => 'RGB',
             'value' => '#FFFFFF',
         ));
-        $extensions->attach(IRI::fromString('http://id.tincanapi.com/extension/starting-position'), 1);
+        $extensions->offsetSet(IRI::fromString('http://id.tincanapi.com/extension/starting-position'), 1);
         $this->beConstructedWith($extensions);
 
         $this->shouldHaveKey(IRI::fromString('http://id.tincanapi.com/extension/topic'));
-        $this->offsetGet(IRI::fromString('http://id.tincanapi.com/extension/topic'))->shouldReturn('Conformance Testing');
+        $this->callOnWrappedObject('offsetGet', array(IRI::fromString('http://id.tincanapi.com/extension/topic')))->shouldReturn('Conformance Testing');
 
         $this->shouldHaveKey(IRI::fromString('http://id.tincanapi.com/extension/color'));
-        $this->offsetGet(IRI::fromString('http://id.tincanapi.com/extension/color'))->shouldReturn(array(
+        $this->callOnWrappedObject('offsetGet', array(IRI::fromString('http://id.tincanapi.com/extension/color')))->shouldReturn(array(
             'model' => 'RGB',
             'value' => '#FFFFFF',
         ));
 
         $this->shouldHaveKey(IRI::fromString('http://id.tincanapi.com/extension/starting-position'));
-        $this->offsetGet(IRI::fromString('http://id.tincanapi.com/extension/starting-position'))->shouldReturn(1);
+        $this->callOnWrappedObject('offsetGet', array(IRI::fromString('http://id.tincanapi.com/extension/starting-position')))->shouldReturn(1);
 
         $returnedExtensions = $this->getExtensions();
         $returnedExtensions->shouldBeAnInstanceOf('\SplObjectStorage');
@@ -47,7 +47,7 @@ class ExtensionsSpec extends ObjectBehavior
     function it_throws_exception_when_keys_are_passed_that_are_not_iri_instances_during_instantiation()
     {
         $extensions = new \SplObjectStorage();
-        $extensions->attach(IRL::fromString('http://id.tincanapi.com/extension/topic'), 'Conformance Testing');
+        $extensions->offsetSet(IRL::fromString('http://id.tincanapi.com/extension/topic'), 'Conformance Testing');
         $this->beConstructedWith($extensions);
         $this->shouldThrow('\InvalidArgumentException')->duringInstantiation();
     }
@@ -74,15 +74,15 @@ class ExtensionsSpec extends ObjectBehavior
         $this->equals(new Extensions())->shouldReturn(false);
 
         $extensions = new \SplObjectStorage();
-        $extensions->attach(IRI::fromString('http://id.tincanapi.com/extension/topic'), 'Conformance Testing');
-        $extensions->attach(IRI::fromString('http://id.tincanapi.com/extension/starting-position'), 1);
+        $extensions->offsetSet(IRI::fromString('http://id.tincanapi.com/extension/topic'), 'Conformance Testing');
+        $extensions->offsetSet(IRI::fromString('http://id.tincanapi.com/extension/starting-position'), 1);
         $this->equals(new Extensions($extensions))->shouldReturn(false);
     }
 
     function its_not_equal_to_other_extensions_if_extension_keys_differ()
     {
         $extensions = new \SplObjectStorage();
-        $extensions->attach(IRI::fromString('http://id.tincanapi.com/extension/subject'), 'Conformance Testing');
+        $extensions->offsetSet(IRI::fromString('http://id.tincanapi.com/extension/subject'), 'Conformance Testing');
 
         $this->equals(new Extensions($extensions))->shouldReturn(false);
     }
@@ -90,7 +90,7 @@ class ExtensionsSpec extends ObjectBehavior
     function its_not_equal_to_other_extensions_if_extension_values_differ()
     {
         $extensions = new \SplObjectStorage();
-        $extensions->attach(IRI::fromString('http://id.tincanapi.com/extension/topic'), 'Conformance Tests');
+        $extensions->offsetSet(IRI::fromString('http://id.tincanapi.com/extension/topic'), 'Conformance Tests');
 
         $this->equals(new Extensions($extensions))->shouldReturn(false);
     }
@@ -98,22 +98,22 @@ class ExtensionsSpec extends ObjectBehavior
     function its_equal_to_other_extensions_even_if_extension_names_are_in_different_order()
     {
         $extensions = new \SplObjectStorage();
-        $extensions->attach(IRI::fromString('http://id.tincanapi.com/extension/topic'), 'Conformance Testing');
-        $extensions->attach(IRI::fromString('http://id.tincanapi.com/extension/color'), array(
+        $extensions->offsetSet(IRI::fromString('http://id.tincanapi.com/extension/topic'), 'Conformance Testing');
+        $extensions->offsetSet(IRI::fromString('http://id.tincanapi.com/extension/color'), array(
             'model' => 'RGB',
             'value' => '#FFFFFF',
         ));
-        $extensions->attach(IRI::fromString('http://id.tincanapi.com/extension/starting-position'), 1);
+        $extensions->offsetSet(IRI::fromString('http://id.tincanapi.com/extension/starting-position'), 1);
 
         $this->beConstructedWith($extensions);
 
         $extensions = new \SplObjectStorage();
-        $extensions->attach(IRI::fromString('http://id.tincanapi.com/extension/starting-position'), 1);
-        $extensions->attach(IRI::fromString('http://id.tincanapi.com/extension/color'), array(
+        $extensions->offsetSet(IRI::fromString('http://id.tincanapi.com/extension/starting-position'), 1);
+        $extensions->offsetSet(IRI::fromString('http://id.tincanapi.com/extension/color'), array(
             'model' => 'RGB',
             'value' => '#FFFFFF',
         ));
-        $extensions->attach(IRI::fromString('http://id.tincanapi.com/extension/topic'), 'Conformance Testing');
+        $extensions->offsetSet(IRI::fromString('http://id.tincanapi.com/extension/topic'), 'Conformance Testing');
 
         $this->equals(new Extensions($extensions))->shouldReturn(true);
     }

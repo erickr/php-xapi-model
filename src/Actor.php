@@ -21,7 +21,7 @@ abstract class Actor extends StatementObject
     private $iri;
     private $name;
 
-    public function __construct(InverseFunctionalIdentifier $iri = null, string $name = null)
+    public function __construct(?InverseFunctionalIdentifier $iri = null, ?string $name = null)
     {
         $this->iri = $iri;
         $this->name = $name;

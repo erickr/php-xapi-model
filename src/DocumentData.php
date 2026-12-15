@@ -42,7 +42,7 @@ final class DocumentData implements \ArrayAccess
     /**
      * {@inheritDoc}
      */
-    public function offsetGet($offset)
+    public function offsetGet(mixed $offset): mixed
     {
         if (!isset($this->data[$offset])) {
             throw new \InvalidArgumentException(sprintf('No data for name "%s" registered.', $offset));

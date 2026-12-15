@@ -96,7 +96,7 @@ class DefinitionSpec extends ObjectBehavior
     public function it_returns_a_new_instance_with_extensions()
     {
         $extensions = new \SplObjectStorage();
-        $extensions->attach(IRI::fromString('http://id.tincanapi.com/extension/topic'), 'Conformance Testing');
+        $extensions->offsetSet(IRI::fromString('http://id.tincanapi.com/extension/topic'), 'Conformance Testing');
         $extensions = new Extensions($extensions);
         $definition = $this->withExtensions($extensions);
 
@@ -174,7 +174,7 @@ class DefinitionSpec extends ObjectBehavior
     function it_is_not_equal_to_other_definition_if_only_this_definition_has_extensions()
     {
         $extensions = new \SplObjectStorage();
-        $extensions->attach(IRI::fromString('http://id.tincanapi.com/extension/topic'), 'Conformance Testing');
+        $extensions->offsetSet(IRI::fromString('http://id.tincanapi.com/extension/topic'), 'Conformance Testing');
         $this->beConstructedWith(null, null, null, null, new Extensions($extensions));
 
         $this->equals($this->createEmptyDefinition())->shouldReturn(false);
@@ -185,7 +185,7 @@ class DefinitionSpec extends ObjectBehavior
         $this->beConstructedWith();
 
         $extensions = new \SplObjectStorage();
-        $extensions->attach(IRI::fromString('http://id.tincanapi.com/extension/topic'), 'Conformance Testing');
+        $extensions->offsetSet(IRI::fromString('http://id.tincanapi.com/extension/topic'), 'Conformance Testing');
         $definition = $this->createEmptyDefinition();
         $definition = $definition->withExtensions(new Extensions($extensions));
 
@@ -195,11 +195,11 @@ class DefinitionSpec extends ObjectBehavior
     function it_is_not_equal_to_other_definition_if_extensions_are_not_equal()
     {
         $extensions = new \SplObjectStorage();
-        $extensions->attach(IRI::fromString('http://id.tincanapi.com/extension/subject'), 'Conformance Testing');
+        $extensions->offsetSet(IRI::fromString('http://id.tincanapi.com/extension/subject'), 'Conformance Testing');
         $this->beConstructedWith(null, null, null, null, new Extensions($extensions));
 
         $extensions = new \SplObjectStorage();
-        $extensions->attach(IRI::fromString('http://id.tincanapi.com/extension/topic'), 'Conformance Testing');
+        $extensions->offsetSet(IRI::fromString('http://id.tincanapi.com/extension/topic'), 'Conformance Testing');
         $definition = $this->createEmptyDefinition();
         $definition = $definition->withExtensions(new Extensions($extensions));
 
@@ -209,7 +209,7 @@ class DefinitionSpec extends ObjectBehavior
     function it_is_equal_to_other_definition_if_properties_are_equal()
     {
         $extensions = new \SplObjectStorage();
-        $extensions->attach(IRI::fromString('http://id.tincanapi.com/extension/topic'), 'Conformance Testing');
+        $extensions->offsetSet(IRI::fromString('http://id.tincanapi.com/extension/topic'), 'Conformance Testing');
         $this->beConstructedWith(
             LanguageMap::create(array('en-US' => 'test')),
             LanguageMap::create(array('en-US' => 'test')),
@@ -219,7 +219,7 @@ class DefinitionSpec extends ObjectBehavior
         );
 
         $extensions = new \SplObjectStorage();
-        $extensions->attach(IRI::fromString('http://id.tincanapi.com/extension/topic'), 'Conformance Testing');
+        $extensions->offsetSet(IRI::fromString('http://id.tincanapi.com/extension/topic'), 'Conformance Testing');
         $definition = $this->createEmptyDefinition();
         $definition = $definition->withName(LanguageMap::create(array('en-US' => 'test')));
         $definition = $definition->withDescription(LanguageMap::create(array('en-US' => 'test')));

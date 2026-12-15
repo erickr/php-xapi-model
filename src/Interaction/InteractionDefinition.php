@@ -29,7 +29,7 @@ class InteractionDefinition extends Definition
     /**
      * @param string[]|null $correctResponsesPattern
      */
-    public function __construct(LanguageMap $name = null, LanguageMap $description = null, IRI $type = null, IRL $moreInfo = null, Extensions $extensions = null, array $correctResponsesPattern = null)
+    public function __construct(?LanguageMap $name = null, ?LanguageMap $description = null, ?IRI $type = null, ?IRL $moreInfo = null, ?Extensions $extensions = null, ?array $correctResponsesPattern = null)
     {
         parent::__construct($name, $description, $type, $moreInfo, $extensions);
 
@@ -39,7 +39,7 @@ class InteractionDefinition extends Definition
     /**
      * @param string[]|null $correctResponsesPattern
      */
-    public function withCorrectResponsesPattern(array $correctResponsesPattern = null): self
+    public function withCorrectResponsesPattern(?array $correctResponsesPattern = null): self
     {
         $interaction = clone $this;
         $interaction->correctResponsesPattern = $correctResponsesPattern;

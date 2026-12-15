@@ -22,7 +22,7 @@ final class Extensions implements \ArrayAccess
 {
     private $extensions;
 
-    public function __construct(\SplObjectStorage $extensions = null)
+    public function __construct(?\SplObjectStorage $extensions = null)
     {
         $this->extensions = array();
 
@@ -52,8 +52,7 @@ final class Extensions implements \ArrayAccess
     /**
      * {@inheritdoc}
      */
-    #[\ReturnTypeWillChange]
-    public function offsetGet($offset)
+    public function offsetGet(mixed $offset): mixed
     {
         if (!$offset instanceof IRI) {
             throw new \InvalidArgumentException(sprintf('Expected an IRI instance as key (got %s).', is_object($offset) ? get_class($offset) : gettype($offset)));
@@ -91,7 +90,7 @@ final class Extensions implements \ArrayAccess
         $extensions = new \SplObjectStorage();
 
         foreach ($this->extensions as $iri => $value) {
-            $extensions->attach(IRI::fromString($iri), $value);
+            $extensions->offsetSet(IRI::fromString($iri), $value);
         }
 
         return $extensions;

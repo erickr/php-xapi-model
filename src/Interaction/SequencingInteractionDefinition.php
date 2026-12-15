@@ -30,7 +30,7 @@ final class SequencingInteractionDefinition extends InteractionDefinition
      * @param string[]|null               $correctResponsesPattern
      * @param InteractionComponent[]|null $choices
      */
-    public function __construct(LanguageMap $name = null, LanguageMap $description = null, IRI $type = null, IRL $moreInfo = null, Extensions $extensions = null, array $correctResponsesPattern = null, array $choices = null)
+    public function __construct(?LanguageMap $name = null, ?LanguageMap $description = null, ?IRI $type = null, ?IRL $moreInfo = null, ?Extensions $extensions = null, ?array $correctResponsesPattern = null, ?array $choices = null)
     {
         parent::__construct($name, $description, $type, $moreInfo, $extensions, $correctResponsesPattern);
 
@@ -40,7 +40,7 @@ final class SequencingInteractionDefinition extends InteractionDefinition
     /**
      * @param InteractionComponent[]|null $choices
      */
-    public function withChoices(array $choices = null): self
+    public function withChoices(?array $choices = null): self
     {
         $interaction = clone $this;
         $interaction->choices = $choices;

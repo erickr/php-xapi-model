@@ -21,7 +21,7 @@ final class Verb
     private $id;
     private $display;
 
-    public function __construct(IRI $id, LanguageMap $display = null)
+    public function __construct(IRI $id, ?LanguageMap $display = null)
     {
         $this->id = $id;
         $this->display = $display;

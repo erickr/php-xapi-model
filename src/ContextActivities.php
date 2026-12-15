@@ -29,7 +29,7 @@ final class ContextActivities
      * @param Activity[]|null $categoryActivities
      * @param Activity[]|null $otherActivities
      */
-    public function __construct(array $parentActivities = null, array $groupingActivities = null, array $categoryActivities = null, array $otherActivities = null)
+    public function __construct(?array $parentActivities = null, ?array $groupingActivities = null, ?array $categoryActivities = null, ?array $otherActivities = null)
     {
         $this->parentActivities = $parentActivities;
         $this->groupingActivities = $groupingActivities;

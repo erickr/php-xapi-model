@@ -123,7 +123,7 @@ class ContextSpec extends ObjectBehavior
     public function it_returns_a_new_instance_with_extensions()
     {
         $extensions = new \SplObjectStorage();
-        $extensions->attach(IRI::fromString('http://id.tincanapi.com/extension/topic'), 'Conformance Testing');
+        $extensions->offsetSet(IRI::fromString('http://id.tincanapi.com/extension/topic'), 'Conformance Testing');
         $extensions = new Extensions($extensions);
         $context = $this->withExtensions($extensions);
 
@@ -199,11 +199,11 @@ class ContextSpec extends ObjectBehavior
     function it_is_not_equal_to_other_context_if_extensions_are_not_equal()
     {
         $extensions = new \SplObjectStorage();
-        $extensions->attach(IRI::fromString('http://id.tincanapi.com/extension/subject'), 'Conformance Testing');
+        $extensions->offsetSet(IRI::fromString('http://id.tincanapi.com/extension/subject'), 'Conformance Testing');
         $context = $this->withExtensions(new Extensions($extensions));
 
         $extensions = new \SplObjectStorage();
-        $extensions->attach(IRI::fromString('http://id.tincanapi.com/extension/topic'), 'Conformance Testing');
+        $extensions->offsetSet(IRI::fromString('http://id.tincanapi.com/extension/topic'), 'Conformance Testing');
         $otherContext = new Context();
         $otherContext = $otherContext->withExtensions(new Extensions($extensions));
 

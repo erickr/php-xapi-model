@@ -1,6 +1,16 @@
 CHANGELOG
 =========
 
+4.1.0
+-----
+
+* added support for PHP 8.4 and 8.5 (explicitly nullable parameters, no calls to the
+  deprecated `SplObjectStorage::attach()`)
+* fixed the `offsetGet()` return type deprecations of `Document` and `DocumentData`
+* dropped support for PHP < 8.0
+* raised the minimum versions of `ramsey/uuid` to the first ones compatible with
+  PHP 8.1 (`3.9.7` and `4.2.2`)
+
 3.2.0
 -----
 
