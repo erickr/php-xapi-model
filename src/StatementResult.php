@@ -25,7 +25,7 @@ final class StatementResult
     /**
      * @param Statement[] $statements The collection of Statements
      */
-    public function __construct(array $statements, IRL $moreUrlPath = null)
+    public function __construct(array $statements, ?IRL $moreUrlPath = null)
     {
         $this->statements = $statements;
         $this->moreUrlPath = $moreUrlPath;

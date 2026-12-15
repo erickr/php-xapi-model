@@ -40,7 +40,7 @@ class Definition
     private $moreInfo;
     private $extensions;
 
-    public function __construct(LanguageMap $name = null, LanguageMap $description = null, IRI $type = null, IRL $moreInfo = null, Extensions $extensions = null)
+    public function __construct(?LanguageMap $name = null, ?LanguageMap $description = null, ?IRI $type = null, ?IRL $moreInfo = null, ?Extensions $extensions = null)
     {
         $this->name = $name;
         $this->description = $description;
@@ -49,7 +49,7 @@ class Definition
         $this->extensions = $extensions;
     }
 
-    public function withName(LanguageMap $name = null): self
+    public function withName(?LanguageMap $name = null): self
     {
         $definition = clone $this;
         $definition->name = $name;
@@ -57,7 +57,7 @@ class Definition
         return $definition;
     }
 
-    public function withDescription(LanguageMap $description = null): self
+    public function withDescription(?LanguageMap $description = null): self
     {
         $definition = clone $this;
         $definition->description = $description;
@@ -65,7 +65,7 @@ class Definition
         return $definition;
     }
 
-    public function withType(IRI $type = null): self
+    public function withType(?IRI $type = null): self
     {
         $definition = clone $this;
         $definition->type = $type;
@@ -73,7 +73,7 @@ class Definition
         return $definition;
     }
 
-    public function withMoreInfo(IRL $moreInfo = null): self
+    public function withMoreInfo(?IRL $moreInfo = null): self
     {
         $definition = clone $this;
         $definition->moreInfo = $moreInfo;

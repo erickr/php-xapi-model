@@ -29,7 +29,7 @@ final class SubStatement extends StatementObject
     /**
      * @param Attachment[]|null $attachments
      */
-    public function __construct(Actor $actor, Verb $verb, StatementObject $object, Result $result = null, Context $context = null, \DateTime $created = null, array $attachments = null)
+    public function __construct(Actor $actor, Verb $verb, StatementObject $object, ?Result $result = null, ?Context $context = null, ?\DateTime $created = null, ?array $attachments = null)
     {
         if ($object instanceof SubStatement) {
             throw new \InvalidArgumentException('Nesting sub statements is forbidden by the xAPI spec.');
@@ -76,7 +76,7 @@ final class SubStatement extends StatementObject
         return $subStatement;
     }
 
-    public function withCreated(\DateTime $created = null): self
+    public function withCreated(?\DateTime $created = null): self
     {
         $statement = clone $this;
         $statement->created = $created;
@@ -95,7 +95,7 @@ final class SubStatement extends StatementObject
     /**
      * @param Attachment[]|null $attachments
      */
-    public function withAttachments(array $attachments = null): self
+    public function withAttachments(?array $attachments = null): self
     {
         $statement = clone $this;
         $statement->attachments = null !== $attachments ? array_values($attachments) : null;

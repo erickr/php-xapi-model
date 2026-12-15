@@ -21,7 +21,7 @@ final class Activity extends StatementObject
     private $id;
     private $definition;
 
-    public function __construct(IRI $id, Definition $definition = null)
+    public function __construct(IRI $id, ?Definition $definition = null)
     {
         $this->id = $id;
         $this->definition = $definition;

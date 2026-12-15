@@ -23,7 +23,7 @@ final class State
     private $registrationId;
     private $stateId;
 
-    public function __construct(Activity $activity, Actor $actor, string $stateId, string $registrationId = null)
+    public function __construct(Activity $activity, Actor $actor, string $stateId, ?string $registrationId = null)
     {
         if (!$actor instanceof Agent) {
             @trigger_error(sprintf('Passing an instance of "%s" as the second argument is deprecated since 1.2. In 4.0, only instances of "Xabbuh\XApi\Model\Agent" will be accepted.', get_class($actor)), E_USER_DEPRECATED);

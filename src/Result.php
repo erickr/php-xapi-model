@@ -26,7 +26,7 @@ final class Result
     private $duration;
     private $extensions;
 
-    public function __construct(Score $score = null, bool $success = null, bool $completion = null, string $response = null, string $duration = null, Extensions $extensions = null)
+    public function __construct(?Score $score = null, ?bool $success = null, ?bool $completion = null, ?string $response = null, ?string $duration = null, ?Extensions $extensions = null)
     {
         $this->score = $score;
         $this->success = $success;
@@ -36,7 +36,7 @@ final class Result
         $this->extensions = $extensions;
     }
 
-    public function withScore(Score $score = null): self
+    public function withScore(?Score $score = null): self
     {
         $result = clone $this;
         $result->score = $score;
@@ -44,7 +44,7 @@ final class Result
         return $result;
     }
 
-    public function withSuccess(bool $success = null): self
+    public function withSuccess(?bool $success = null): self
     {
         $result = clone $this;
         $result->success = $success;
@@ -52,7 +52,7 @@ final class Result
         return $result;
     }
 
-    public function withCompletion(bool $completion = null): self
+    public function withCompletion(?bool $completion = null): self
     {
         $result = clone $this;
         $result->completion = $completion;
@@ -60,7 +60,7 @@ final class Result
         return $result;
     }
 
-    public function withResponse(string $response = null): self
+    public function withResponse(?string $response = null): self
     {
         $result = clone $this;
         $result->response = $response;
@@ -68,7 +68,7 @@ final class Result
         return $result;
     }
 
-    public function withDuration(string $duration = null): self
+    public function withDuration(?string $duration = null): self
     {
         $result = clone $this;
         $result->duration = $duration;
@@ -76,7 +76,7 @@ final class Result
         return $result;
     }
 
-    public function withExtensions(Extensions $extensions = null): self
+    public function withExtensions(?Extensions $extensions = null): self
     {
         $result = clone $this;
         $result->extensions = $extensions;

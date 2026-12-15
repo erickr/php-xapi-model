@@ -33,7 +33,7 @@ final class MatchingInteractionDefinition extends InteractionDefinition
      * @param InteractionComponent[]|null $source
      * @param InteractionComponent[]|null $target
      */
-    public function __construct(LanguageMap $name = null, LanguageMap $description = null, IRI $type = null, IRL $moreInfo = null, Extensions $extensions = null, array $correctResponsesPattern = null, array $source = null, array $target = null)
+    public function __construct(?LanguageMap $name = null, ?LanguageMap $description = null, ?IRI $type = null, ?IRL $moreInfo = null, ?Extensions $extensions = null, ?array $correctResponsesPattern = null, ?array $source = null, ?array $target = null)
     {
         parent::__construct($name, $description, $type, $moreInfo, $extensions, $correctResponsesPattern);
 
@@ -44,7 +44,7 @@ final class MatchingInteractionDefinition extends InteractionDefinition
     /**
      * @param InteractionComponent[]|null $source
      */
-    public function withSource(array $source = null): self
+    public function withSource(?array $source = null): self
     {
         $interaction = clone $this;
         $interaction->source = $source;
@@ -55,7 +55,7 @@ final class MatchingInteractionDefinition extends InteractionDefinition
     /**
      * @param InteractionComponent[]|null $target
      */
-    public function withTarget(array $target = null): self
+    public function withTarget(?array $target = null): self
     {
         $interaction = clone $this;
         $interaction->target = $target;

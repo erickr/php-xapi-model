@@ -31,7 +31,7 @@ final class LikertInteractionDefinition extends InteractionDefinition
      * @param string[]|null               $correctResponsesPattern
      * @param InteractionComponent[]|null $scale
      */
-    public function __construct(LanguageMap $name = null, LanguageMap $description = null, IRI $type = null, IRL $moreInfo = null, Extensions $extensions = null, array $correctResponsesPattern = null, array $scale = null)
+    public function __construct(?LanguageMap $name = null, ?LanguageMap $description = null, ?IRI $type = null, ?IRL $moreInfo = null, ?Extensions $extensions = null, ?array $correctResponsesPattern = null, ?array $scale = null)
     {
         parent::__construct($name, $description, $type, $moreInfo, $extensions, $correctResponsesPattern);
 
@@ -41,7 +41,7 @@ final class LikertInteractionDefinition extends InteractionDefinition
     /**
      * @param InteractionComponent[]|null $scale
      */
-    public function withScale(array $scale = null): self
+    public function withScale(?array $scale = null): self
     {
         $interaction = clone $this;
         $interaction->scale = $scale;

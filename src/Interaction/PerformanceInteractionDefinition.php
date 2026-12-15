@@ -31,7 +31,7 @@ final class PerformanceInteractionDefinition extends InteractionDefinition
      * @param string[]|null               $correctResponsesPattern
      * @param InteractionComponent[]|null $steps
      */
-    public function __construct(LanguageMap $name = null, LanguageMap $description = null, IRI $type = null, IRL $moreInfo = null, Extensions $extensions = null, array $correctResponsesPattern = null, array $steps = null)
+    public function __construct(?LanguageMap $name = null, ?LanguageMap $description = null, ?IRI $type = null, ?IRL $moreInfo = null, ?Extensions $extensions = null, ?array $correctResponsesPattern = null, ?array $steps = null)
     {
         parent::__construct($name, $description, $type, $moreInfo, $extensions, $correctResponsesPattern);
 
@@ -41,7 +41,7 @@ final class PerformanceInteractionDefinition extends InteractionDefinition
     /**
      * @param InteractionComponent[]|null $steps
      */
-    public function withSteps(array $steps = null): self
+    public function withSteps(?array $steps = null): self
     {
         $interaction = clone $this;
         $interaction->steps = $steps;

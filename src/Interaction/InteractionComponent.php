@@ -23,7 +23,7 @@ final class InteractionComponent
     private $id;
     private $description;
 
-    public function __construct(string $id, LanguageMap $description = null)
+    public function __construct(string $id, ?LanguageMap $description = null)
     {
         $this->id = $id;
         $this->description = $description;
